@@ -1,8 +1,8 @@
 cask "ima-copilot" do
-  version "2.6.17,5333"
-  sha256 "43efd47491add4c8ab160075721cb935241fdb81a22c9e091483c67712c42814"
+  version "2.6.19,5356"
+  sha256 "02786f7a22c6fc578e8dfc47347347285e90d731a27772a8fa1b8480816fe01f"
 
-  url "https://app-dl.ima.qq.com/mac_channel/ima.copilot_universal_1018_2.6.17_5333.dmg"
+  url "https://app-dl.ima.qq.com/mac_channel/ima.copilot_universal_1018_2.6.19_5356.dmg"
   name "ima.copilot"
   desc "Tencent AI knowledge assistant"
   homepage "https://ima.qq.com/"
