@@ -30,13 +30,13 @@ brew upgrade --cask deepseek-pake
 ## 目录结构
 
 ```
-Casks/ima-copilot.rb                    # ima.copilot
-Casks/deepseek-pake.rb                  # Pake 打包的 DeepSeek
-scripts/bump.py                         # 更新 ima-copilot
-scripts/bump_deepseek.py                # 更新 deepseek-pake
-.github/workflows/autobump.yml          # ima：每 6 小时
-.github/workflows/deepseek-autobump.yml # DeepSeek：每 6 小时
-README.md                               # 用户文档
+Casks/ima-copilot.rb                     # ima.copilot
+Casks/deepseek-pake.rb                   # Pake 打包的 DeepSeek
+scripts/bump_ima.py                      # 更新 ima-copilot
+scripts/bump_deepseek.py                 # 更新 deepseek-pake
+.github/workflows/ima-autobump.yml       # ima：每 6 小时
+.github/workflows/deepseek-autobump.yml  # DeepSeek：每 6 小时
+README.md                                # 用户文档
 ```
 
 ## 关键事实
@@ -89,7 +89,7 @@ README.md                               # 用户文档
 本地检查是否有新版本（已是最新时不会下载 DMG）：
 
 ```bash
-python3 scripts/bump.py
+python3 scripts/bump_ima.py
 python3 scripts/bump_deepseek.py
 ```
 
@@ -132,10 +132,10 @@ brew list --cask --versions ima-copilot deepseek-pake
 
 ### ima
 
-`.github/workflows/autobump.yml`：
+`.github/workflows/ima-autobump.yml`：
 
 1. 每 6 小时运行一次，也支持手动 `workflow_dispatch`。
-2. 执行 `scripts/bump.py`。
+2. 执行 `scripts/bump_ima.py`。
 3. 版本变化时下载 DMG、计算 SHA256、修改 `Casks/ima-copilot.rb`。
 4. 有 diff 才 commit + push。
 

@@ -1,4 +1,4 @@
-name: autobump
+name: ima-autobump
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: autobump
+  group: ima-autobump
   cancel-in-progress: false
 
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Bump cask
-        run: python3 scripts/bump.py
+        run: python3 scripts/bump_ima.py
 
       - name: Commit and push
         run: |
@@ -40,14 +40,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          body="The autobump workflow failed.
+          body="The ima autobump workflow failed.
 
           Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
 
           existing=$(gh issue list \
             --repo "$GITHUB_REPOSITORY" \
             --state open \
-            --search "autobump failed in:title" \
+            --search "ima autobump failed in:title" \
             --json number \
             --jq '.[0].number // empty')
 
@@ -56,6 +56,6 @@ jobs:
           else
             gh issue create \
               --repo "$GITHUB_REPOSITORY" \
-              --title "autobump failed on $(date -u +%F)" \
+              --title "ima autobump failed on $(date -u +%F)" \
               --body "$body"
           fi

@@ -51,13 +51,13 @@ brew uninstall --cask deepseek-pake
 
 | 工作流 | 来源 | 时间 |
 |---|---|---|
-| `autobump.yml` | 腾讯 ima 下载配置接口 | 每 6 小时，:17 |
+| `ima-autobump.yml` | 腾讯 ima 下载配置接口 | 每 6 小时，:17 |
 | `deepseek-autobump.yml` | Pake GitHub Releases | 每 6 小时，:27 |
 
 - 发现新版本：下载 DMG、计算 SHA256、更新对应 cask 并提交。
 - 没有新版本：不下载 DMG，直接退出。
 - 手动触发：仓库 Actions → 对应 workflow → Run workflow。
-- 本地检查：`python3 scripts/bump.py` / `python3 scripts/bump_deepseek.py`。
+- 本地检查：`python3 scripts/bump_ima.py` / `python3 scripts/bump_deepseek.py`。
 
 版本来源：
 
@@ -75,5 +75,5 @@ brew uninstall --cask deepseek-pake
 
 - `Refusing to load cask ... from untrusted tap`：执行对应的 `brew trust --cask bobow12333/apps/<cask>`。
 - 自动更新停止：先看 Actions 是否失败；GitHub 的定时任务可能延迟，长期无活动也可能被停用。可手动 Run workflow。
-- ima 下载地址变化：`scripts/bump.py` 只接受 `app-dl.ima.qq.com/mac_channel/ima.copilot_universal_*.dmg`，地址规则变了会失败并创建 Issue。
+- ima 下载地址变化：`scripts/bump_ima.py` 只接受 `app-dl.ima.qq.com/mac_channel/ima.copilot_universal_*.dmg`，地址规则变了会失败并创建 Issue。
 - DeepSeek 下载地址变化：`scripts/bump_deepseek.py` 只接受 `github.com/tw93/Pake/releases/download/*/DeepSeek.dmg`，规则变了会失败并创建 Issue。
