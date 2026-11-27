@@ -1,12 +1,12 @@
-# homebrew-ima
+# homebrew-apps
 
 腾讯 [ima.copilot](https://ima.qq.com/) 的 Homebrew Tap。
 
 ## 安装
 
 ```bash
-brew tap bobow12333/ima
-brew trust --cask bobow12333/ima/ima-copilot  # Homebrew 7+ 需要；旧版可跳过
+brew tap bobow12333/apps
+brew trust --cask bobow12333/apps/ima-copilot  # Homebrew 7+ 需要；旧版可跳过
 brew install --cask ima-copilot
 ```
 
@@ -47,6 +47,6 @@ cask 版本来自 DMG 文件名（如 `2.6.15,5280`），不是 App 的 `Info.pl
 
 ## 排查
 
-- `Refusing to load cask ... from untrusted tap`：执行 `brew trust --cask bobow12333/ima/ima-copilot`。
+- `Refusing to load cask ... from untrusted tap`：执行 `brew trust --cask bobow12333/apps/ima-copilot`。
 - 自动更新停止：先看 Actions 是否失败；GitHub 的定时任务可能延迟，长期无活动也可能被停用。可手动 Run workflow。
 - 下载地址变化：`scripts/bump.py` 只接受 `app-dl.ima.qq.com/mac_channel/ima.copilot_universal_*.dmg`，地址规则变了会失败并创建 Issue。

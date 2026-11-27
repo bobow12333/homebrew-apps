@@ -2,13 +2,13 @@
 
 ## 项目定位
 
-这是腾讯 **ima.copilot** 的第三方 Homebrew Tap，仓库名 `homebrew-ima`，GitHub 用户 `bobow12333`。
+这是腾讯 **ima.copilot** 的第三方 Homebrew Tap，仓库名 `homebrew-apps`，GitHub 用户 `bobow12333`。
 
 用户安装方式：
 
 ```bash
-brew tap bobow12333/ima
-brew trust --cask bobow12333/ima/ima-copilot
+brew tap bobow12333/apps
+brew trust --cask bobow12333/apps/ima-copilot
 brew install --cask ima-copilot
 ```
 
@@ -68,16 +68,16 @@ python3 scripts/bump.py
 校验 cask 能正常解析（不安装）：
 
 ```bash
-TAPDIR="$(brew --repository)/Library/Taps/local/homebrew-ima-test"
+TAPDIR="$(brew --repository)/Library/Taps/local/homebrew-apps-test"
 rm -rf "$TAPDIR"
 mkdir -p "$TAPDIR/Casks"
 cp Casks/ima-copilot.rb "$TAPDIR/Casks/"
 
-brew trust --cask local/ima-test/ima-copilot
-brew info --json=v2 --cask local/ima-test/ima-copilot
+brew trust --cask local/apps-test/ima-copilot
+brew info --json=v2 --cask local/apps-test/ima-copilot
 
-brew untap local/ima-test
-brew untrust --cask local/ima-test/ima-copilot
+brew untap local/apps-test
+brew untrust --cask local/apps-test/ima-copilot
 ```
 
 校验 workflow：
