@@ -1,6 +1,6 @@
 # homebrew-apps
 
-腾讯 [ima.copilot](https://ima.qq.com/) 和 Pake 打包 App 的 Homebrew Tap。
+腾讯 [ima.copilot](https://ima.qq.com/)、Pake 打包 App 和 [PopAgent](https://popagent.ai/) 的 Homebrew Tap。
 
 ## 安装
 
@@ -30,12 +30,24 @@ brew install --cask deepseek-pake
 
 首次安装前如果 `/Applications/DeepSeek.app` 已存在，请先删除。
 
+### PopAgent
+
+PopAgent 官方 macOS 版，需要 macOS 15+，分别提供 Apple Silicon 和 Intel 版本。
+
+```bash
+brew trust --cask bobow12333/apps/popagent
+brew install --cask popagent
+```
+
+首次安装前如果 `/Applications/PopAgent.app` 已存在，请先删除。
+
 ## 升级
 
 ```bash
 brew update
 brew upgrade --cask ima-copilot
 brew upgrade --cask deepseek-pake
+brew upgrade --cask popagent
 ```
 
 升级前建议退出对应 App。
@@ -45,6 +57,7 @@ brew upgrade --cask deepseek-pake
 ```bash
 brew uninstall --cask ima-copilot
 brew uninstall --cask deepseek-pake
+brew uninstall --cask popagent
 ```
 
 ## 自动更新
@@ -53,16 +66,18 @@ brew uninstall --cask deepseek-pake
 |---|---|---|
 | `ima-autobump.yml` | 腾讯 ima 下载配置接口 | 每 6 小时，:17 |
 | `deepseek-autobump.yml` | Pake GitHub Releases | 每 6 小时，:27 |
+| `popagent-autobump.yml` | PopAgent 官方下载重定向 | 每 6 小时，:37 |
 
 - 发现新版本：下载 DMG、计算 SHA256、更新对应 cask 并提交。
 - 没有新版本：不下载 DMG，直接退出。
 - 手动触发：仓库 Actions → 对应 workflow → Run workflow。
-- 本地检查：`python3 scripts/bump_ima.py` / `python3 scripts/bump_deepseek.py`。
+- 本地检查：`python3 scripts/bump_ima.py` / `python3 scripts/bump_deepseek.py` / `python3 scripts/bump_popagent.py`。
 
 版本来源：
 
 - ima：DMG 文件名，如 `2.6.15,5280`，不是 App 的 `Info.plist` 版本。
 - DeepSeek：Pake release tag，如 `3.21.0`，不是 App 的 `Info.plist` 版本（固定 `1.0.0`）。
+- PopAgent：官方下载重定向后的 DMG 文件名，如 `1.1.9`，Arm 与 Intel 版本必须一致。
 
 ## 失败通知
 
@@ -77,3 +92,4 @@ brew uninstall --cask deepseek-pake
 - 自动更新停止：先看 Actions 是否失败；GitHub 的定时任务可能延迟，长期无活动也可能被停用。可手动 Run workflow。
 - ima 下载地址变化：`scripts/bump_ima.py` 只接受 `app-dl.ima.qq.com/mac_channel/ima.copilot_universal_*.dmg`，地址规则变了会失败并创建 Issue。
 - DeepSeek 下载地址变化：`scripts/bump_deepseek.py` 只接受 `github.com/tw93/Pake/releases/download/*/DeepSeek.dmg`，规则变了会失败并创建 Issue。
+- PopAgent 下载地址变化：`scripts/bump_popagent.py` 只接受 `download.popagent.ai/uploads/files/<id>/PopAgent-<version>[-x86_64].dmg`，规则变了会失败并创建 Issue。
