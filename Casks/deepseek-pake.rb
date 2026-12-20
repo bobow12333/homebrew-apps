@@ -1,6 +1,6 @@
 cask "deepseek-pake" do
-  version "3.22.0"
-  sha256 "30334dae2965f006daacd5ffe06e149af6562158851434e7601defb828fe22a9"
+  version "3.23.0"
+  sha256 "c9f74f15b0ec5c48a85ba3f9bbc8b3b86eb3510ddf48dfc2f6c186dbfdf43c38"
 
   url "https://github.com/tw93/Pake/releases/download/V#{version}/DeepSeek.dmg"
   name "DeepSeek"
