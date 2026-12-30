@@ -1,14 +1,14 @@
 cask "popagent" do
-  version "1.4"
+  version "1.5"
 
   on_arm do
-    sha256 "19c9e61c11f6afd7ebb2399fe7fb0bd797d2dff635d307e9c7018232984f0877"
-    url "https://download.popagent.ai/uploads/files/1749/PopAgent-#{version}.dmg"
+    sha256 "e1863a271503a7bae2f2a05f8f2a44c91c0e77aeb48b792173dc405b87d3c2be"
+    url "https://download.popagent.ai/uploads/files/1768/PopAgent-#{version}.dmg"
   end
 
   on_intel do
-    sha256 "67fd9d667986266054d2324f79bbf52857b173f14b6fc302c685b3175faff317"
-    url "https://download.popagent.ai/uploads/files/1750/PopAgent-#{version}-x86_64.dmg"
+    sha256 "21f2694b44d0d2f3d6885d8bc5ea7462444efb04f22e1ea7e39d2b3ff76beb17"
+    url "https://download.popagent.ai/uploads/files/1769/PopAgent-#{version}-x86_64.dmg"
   end
 
   name "PopAgent"
