@@ -1,0 +1,66 @@
+name: muse-meta-autobump
+
+on:
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: muse-meta-autobump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bump cask
+        run: python3 scripts/bump_muse.py
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then
+            echo "No update."
+            exit 0
+          fi
+          version=$(sed -nE 's/^  version "(.*)"$/\1/p' Casks/muse-meta.rb)
+          if git diff -U0 Casks/muse-meta.rb | grep -qE '^[+-]  version '; then
+            message="muse-meta: bump to ${version}"
+          else
+            message="muse-meta: refresh download URL for ${version}"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/muse-meta.rb
+          git commit -m "$message"
+          git push
+
+      - name: Open or update failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="The muse-meta autobump workflow failed.
+
+          Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+          existing=$(gh issue list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state open \
+            --search "muse-meta autobump failed in:title" \
+            --json number \
+            --jq '.[0].number // empty')
+
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "muse-meta autobump failed on $(date -u +%F)" \
+              --body "$body"
+          fi
